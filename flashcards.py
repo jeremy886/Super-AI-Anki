@@ -50,13 +50,13 @@ def create_flashcard_app():
             
             # Answer display (initially hidden)
             answer_text = ui.html().classes('text-lg mt-4 min-h-[60px] max-h-[180px] overflow-y-auto')
-            
-            # Flip button inside the card
-            flip_button = ui.button('Flip Card', on_click=lambda: toggle_answer()).classes('mt-4')
         
         # Navigation buttons outside the card
         with ui.row().classes('justify-between w-full mt-4'):
-            prev_button = ui.button('Previous', on_click=lambda: navigate(-1))
+            # Flip button (now outside the card)
+            flip_button = ui.button('Answer', on_click=lambda: toggle_answer())
+            
+            # Next button
             next_button = ui.button('Next', on_click=lambda: navigate(1))
             
             # Progress indicator
