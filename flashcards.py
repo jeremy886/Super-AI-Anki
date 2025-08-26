@@ -38,7 +38,8 @@ def create_flashcard_app():
     
     # Create a container for the flashcards
     with ui.column().classes('w-full max-w-2xl mx-auto p-4'):
-        current_index = ui.state(0)
+        # Use a simple variable for current index instead of ui.state
+        current_index = [0]
         
         # Create a card for displaying flashcards
         with ui.card().classes('w-full max-w-2xl mx-auto'):
@@ -58,23 +59,23 @@ def create_flashcard_app():
         
         # Function to navigate between flashcards
         def navigate(direction):
-            current_index.value += direction
+            current_index[0] += direction
             
             # Handle wrapping around
-            if current_index.value < 0:
-                current_index.value = len(flashcards) - 1
-            elif current_index.value >= len(flashcards):
-                current_index.value = 0
+            if current_index[0] < 0:
+                current_index[0] = len(flashcards) - 1
+            elif current_index[0] >= len(flashcards):
+                current_index[0] = 0
                 
             update_display()
         
         # Function to update the display
         def update_display():
             if flashcards:
-                question, answer = flashcards[current_index.value]
+                question, answer = flashcards[current_index[0]]
                 question_text.set_content(f'<strong>Question:</strong><br>{question}')
                 answer_text.set_content(f'<strong>Answer:</strong><br>{answer}')
-                progress_text.set_text(f'{current_index.value + 1}/{len(flashcards)}')
+                progress_text.set_text(f'{current_index[0] + 1}/{len(flashcards)}')
             else:
                 question_text.set_content('<p>No flashcards available</p>')
                 answer_text.set_content('')
@@ -91,7 +92,7 @@ def create_flashcard_app():
         # Add a button to toggle answer visibility
         ui.button('Show/Hide Answer', on_click=lambda: answer_text.set_content(
             '' if answer_text.content else 
-            f'<strong>Answer:</strong><br>{flashcards[current_index.value][1]}'
+            f'<strong>Answer:</strong><br>{flashcards[current_index[0]][1]}'
         )).classes('mt-4')
 
 # Run the application
