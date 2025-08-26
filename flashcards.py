@@ -43,11 +43,11 @@ def create_flashcard_app():
         
         # Create a card for displaying flashcards
         with ui.card().classes('w-full max-w-2xl mx-auto'):
-            # Question display
-            question_text = ui.html().classes('text-xl font-bold mb-4')
+            # Question display with fixed height
+            question_text = ui.html().classes('text-xl font-bold mb-4 min-h-[60px] max-h-[120px] overflow-y-auto')
             
             # Answer display (initially hidden)
-            answer_text = ui.html().classes('text-lg mt-4')
+            answer_text = ui.html().classes('text-lg mt-4 min-h-[60px] max-h-[180px] overflow-y-auto')
             
             # Navigation buttons
             with ui.row().classes('justify-between w-full mt-6'):
