@@ -30,7 +30,8 @@ def load_flashcards():
 
 # Create the flashcard application
 def create_flashcard_app():
-    ui.title('Cybersecurity & Python Flashcards')
+    # Use ui.markdown for title instead of ui.title
+    ui.markdown('# Cybersecurity & Python Flashcards')
     ui.markdown('## Learn Cybersecurity and Python Concepts')
     
     flashcards = load_flashcards()
