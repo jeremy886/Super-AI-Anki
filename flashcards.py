@@ -52,12 +52,9 @@ def create_flashcard_app():
             answer_text = ui.html().classes('text-lg mt-4 min-h-[60px] max-h-[180px] overflow-y-auto')
         
         # Navigation buttons outside the card - kept close together
-        with ui.row().classes('justify-between w-full mt-4'):
+        with ui.row().classes('justify-center w-full mt-4 gap-2'):
             # Flip button (now outside the card)
             flip_button = ui.button('Answer', on_click=lambda: toggle_answer())
-            
-            # Space between buttons
-            ui.space()
             
             # Next button
             next_button = ui.button('Next', on_click=lambda: navigate(1))
