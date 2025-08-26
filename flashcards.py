@@ -40,6 +40,8 @@ def create_flashcard_app():
     with ui.column().classes('w-full max-w-2xl mx-auto p-4'):
         # Use a simple variable for current index instead of ui.state
         current_index = [0]
+        # Track if answer is visible
+        answer_visible = [False]
         
         # Create a card for displaying flashcards
         with ui.card().classes('w-full max-w-2xl mx-auto'):
@@ -67,6 +69,8 @@ def create_flashcard_app():
             elif current_index[0] >= len(flashcards):
                 current_index[0] = 0
                 
+            # Reset answer visibility when navigating
+            answer_visible[0] = False
             update_display()
         
         # Function to update the display
@@ -74,12 +78,26 @@ def create_flashcard_app():
             if flashcards:
                 question, answer = flashcards[current_index[0]]
                 question_text.set_content(f'<strong>Question:</strong><br>{question}')
-                answer_text.set_content(f'<strong>Answer:</strong><br>{answer}')
+                
+                # Update answer visibility
+                if answer_visible[0]:
+                    answer_text.set_content(f'<strong>Answer:</strong><br>{answer}')
+                else:
+                    answer_text.set_content('')
+                    
                 progress_text.set_text(f'{current_index[0] + 1}/{len(flashcards)}')
             else:
                 question_text.set_content('<p>No flashcards available</p>')
                 answer_text.set_content('')
                 progress_text.set_text('0/0')
+        
+        # Add a button to toggle answer visibility
+        flip_button = ui.button('Flip Card', on_click=lambda: toggle_answer()).classes('mt-4')
+        
+        # Function to toggle answer visibility
+        def toggle_answer():
+            answer_visible[0] = not answer_visible[0]
+            update_display()
         
         # Initialize display
         if flashcards:
@@ -88,12 +106,6 @@ def create_flashcard_app():
             question_text.set_content('<p>No flashcards available</p>')
             answer_text.set_content('')
             progress_text.set_text('0/0')
-        
-        # Add a button to toggle answer visibility
-        ui.button('Show/Hide Answer', on_click=lambda: answer_text.set_content(
-            '' if answer_text.content else 
-            f'<strong>Answer:</strong><br>{flashcards[current_index[0]][1]}'
-        )).classes('mt-4')
 
 # Run the application
 if __name__ in {"__main__", "__mp_main__"}:
