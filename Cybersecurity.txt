@@ -1,0 +1,27 @@
+#separator:tab
+#html:true
+What is an organisational goal?	Broad, long-term outcome that an organisation wants to achieve
+What is an objective in business?	Small, achievable tasks that need to be undertaken to accomplish a big task (objectives are measurable)
+How long do strategic plans typically last?	Anywhere from two to 25 years
+What is a mission statement based on?	The organisation's purpose, visions and values
+What does a systems analyst do?	Talks with users and translates their needs into a design which is passed to programmers
+What is in-house software development?	Developing software using your own organisation's employees and resources
+What is external software development?	Contracting with outside companies or contractors to build software solutions
+What is outsourcing in software development?	A strategy where specifications are developed in-house and external agents are contracted to complete the task
+Name one advantage of external development	Up-to-date security tools (access to latest techniques and specialists)
+Name one advantage of external development	Continuous security (secure development through life cycle)
+Name one advantage of external development	Software team takes responsibility for data breach prevention
+Name one advantage of external development	Compliance with regulations (outsourcing providers audit for compliance)
+Name one disadvantage of external development	Protect confidentiality (need NDAs)
+Name one disadvantage of external development	Increased friction (must encrypt all communications)
+Name one disadvantage of external development	Security best practices required (unique passwords, 2FA, least privilege)
+Name one disadvantage of external development	Data access restrictions (limited access to real data)
+Name one disadvantage of external development	Programming standards enforced (must follow established standards)
+Name one disadvantage of external development	Legal compliance unclear (who meets legislative requirements)
+What causes cost overruns?	Scope changes, technical challenges, or need to hire additional developers beyond original estimates
+What does NDA stand for?	Non-Disclosure Agreement
+When is an NDA required?	When sharing intellectual property details with external developers
+What is a software project failure?	When a project is abandoned, significantly altered, or withdrawn from the market shortly after release
+What are the four main factors that contribute to project failure?	Time delays, cost overruns, quality issues, and market misfit
+What is market misfit?	When the final software does not meet user expectations or proves difficult to use
+What can time delays in projects lead to?	The project environment may change significantly, making the software less relevant or viable
